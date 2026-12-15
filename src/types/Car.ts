@@ -11,4 +11,5 @@ export interface Car {
   location: string
   description: string
   imageUrl?: string
+  isFavorite: boolean
 }
