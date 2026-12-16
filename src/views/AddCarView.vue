@@ -19,16 +19,16 @@ const description = ref('')
 
 function addCar() {
   carStore.addCar({
-    brand: brand.value,
-    model: model.value,
+    brand: brand.value.trim(),
+    model: model.value.trim(),
     year: year.value,
     price: price.value,
     mileage: mileage.value,
     fuel: fuel.value,
     transmission: transmission.value,
     power: power.value,
-    location: location.value,
-    description: description.value,
+    location: location.value.trim(),
+    description: description.value.trim(),
   })
 
   router.push('/cars')
@@ -37,48 +37,201 @@ function addCar() {
 
 <template>
   <main>
-    <h1>Pridať inzerát</h1>
+    <div class="form-heading">
+      <h1>Pridať inzerát</h1>
+      <p>Vyplň základné informácie o svojom automobile.</p>
+    </div>
 
-    <form @submit.prevent="addCar">
-      <label>Značka</label>
-      <input v-model="brand" type="text" required />
+    <form class="car-form" @submit.prevent="addCar">
+      <section class="form-section">
+        <h2>Základné informácie</h2>
 
-      <label>Model</label>
-      <input v-model="model" type="text" required />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="brand">Značka</label>
+            <input id="brand" v-model="brand" type="text" placeholder="Napr. Škoda" required />
+          </div>
 
-      <label>Rok výroby</label>
-      <input v-model.number="year" type="number" required />
+          <div class="form-group">
+            <label for="model">Model</label>
+            <input id="model" v-model="model" type="text" placeholder="Napr. Octavia" required />
+          </div>
 
-      <label>Cena (€)</label>
-      <input v-model.number="price" type="number" required />
+          <div class="form-group">
+            <label for="year">Rok výroby</label>
+            <input
+              id="year"
+              v-model.number="year"
+              type="number"
+              min="1900"
+              :max="new Date().getFullYear() + 1"
+              required
+            />
+          </div>
 
-      <label>Najazdené kilometre</label>
-      <input v-model.number="mileage" type="number" required />
+          <div class="form-group">
+            <label for="price">Cena (€)</label>
+            <input
+              id="price"
+              v-model.number="price"
+              type="number"
+              min="1"
+              placeholder="Napr. 15000"
+              required
+            />
+          </div>
+        </div>
+      </section>
 
-      <label>Palivo</label>
-      <select v-model="fuel">
-        <option>Benzín</option>
-        <option>Diesel</option>
-        <option>Hybrid</option>
-        <option>Elektro</option>
-      </select>
+      <section class="form-section">
+        <h2>Technické parametre</h2>
 
-      <label>Prevodovka</label>
-      <select v-model="transmission">
-        <option>Manuálna</option>
-        <option>Automatická</option>
-      </select>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mileage">Najazdené kilometre</label>
+            <input
+              id="mileage"
+              v-model.number="mileage"
+              type="number"
+              min="0"
+              placeholder="Napr. 85000"
+              required
+            />
+          </div>
 
-      <label>Výkon (kW)</label>
-      <input v-model.number="power" type="number" required />
+          <div class="form-group">
+            <label for="power">Výkon (kW)</label>
+            <input
+              id="power"
+              v-model.number="power"
+              type="number"
+              min="1"
+              placeholder="Napr. 110"
+              required
+            />
+          </div>
 
-      <label>Lokalita</label>
-      <input v-model="location" type="text" required />
+          <div class="form-group">
+            <label for="fuel">Palivo</label>
+            <select id="fuel" v-model="fuel">
+              <option>Benzín</option>
+              <option>Diesel</option>
+              <option>Hybrid</option>
+              <option>Elektro</option>
+            </select>
+          </div>
 
-      <label>Popis</label>
-      <textarea v-model="description" required></textarea>
+          <div class="form-group">
+            <label for="transmission">Prevodovka</label>
+            <select id="transmission" v-model="transmission">
+              <option>Manuálna</option>
+              <option>Automatická</option>
+            </select>
+          </div>
+        </div>
+      </section>
 
-      <button type="submit">Pridať auto</button>
+      <section class="form-section">
+        <h2>Ďalšie informácie</h2>
+
+        <div class="form-group">
+          <label for="location">Lokalita</label>
+          <input id="location" v-model="location" type="text" placeholder="Napr. Nitra" required />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Popis automobilu</label>
+          <textarea
+            id="description"
+            v-model="description"
+            rows="5"
+            placeholder="Napíš niečo o stave a výbave automobilu..."
+          ></textarea>
+        </div>
+      </section>
+
+      <button class="submit-button" type="submit">Pridať inzerát</button>
     </form>
   </main>
 </template>
+
+<style scoped>
+.form-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.form-heading h1 {
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.form-heading p {
+  color: #6b7280;
+  text-align: center;
+}
+
+.car-form {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(17, 17, 17, 0.05);
+}
+
+.form-section {
+  margin-bottom: 30px;
+}
+
+.form-section h2 {
+  font-size: 19px;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #00e5ff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 22px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  margin: 0;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.submit-button {
+  width: 100%;
+  padding: 15px;
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .car-form {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+</style>

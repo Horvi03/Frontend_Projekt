@@ -1,12 +1,149 @@
+/* Global styles */
+:root {
+  font-family: Arial, sans-serif;
+  color: #111111;
+  background-color: #f5f7f8;
+
+  --color-dark: #111111;
+  --color-cyan: #00e5ff;
+  --color-background: #f5f7f8;
+  --color-white: #ffffff;
+  --color-gray: #6b7280;
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-width: 320px;
   font-family: Arial, sans-serif;
+  background-color: var(--color-background);
 }
 
 #app {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#app > .app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+h1 {
+  color: var(--color-dark);
+  font-size: 32px;
+  margin-bottom: 28px;
+}
+
+h2 {
+  color: var(--color-dark);
+}
+
+p {
+  color: #444444;
+  line-height: 1.6;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background-color: var(--color-white);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-cyan);
+  border-color: var(--color-cyan);
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+button {
+  background-color: var(--color-cyan);
+  color: var(--color-dark);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background-color: #00bfd6;
+}
+
+article {
+  background-color: var(--color-white);
+  padding: 24px;
+  margin: 18px 0;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 3px 12px rgba(17, 17, 17, 0.05);
+}
+
+article h2 {
+  margin-top: 0;
+}
+
+article a {
+  display: inline-block;
+  color: var(--color-dark);
+  background-color: var(--color-cyan);
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+footer {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+footer p {
+  color: var(--color-white);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 28px 16px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
 }

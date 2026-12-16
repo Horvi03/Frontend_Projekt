@@ -1,9 +1,27 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import type { Car } from '../types/Car'
 
 export const useCarStore = defineStore('carStore', () => {
-  const cars = ref<Car[]>([])
+  const savedCars = localStorage.getItem('cars')
+
+  let initialCars: Car[] = []
+
+  try {
+    initialCars = savedCars ? JSON.parse(savedCars) : []
+  } catch {
+    initialCars = []
+  }
+
+  const cars = ref<Car[]>(initialCars)
+
+  watch(
+    cars,
+    (newCars) => {
+      localStorage.setItem('cars', JSON.stringify(newCars))
+    },
+    { deep: true },
+  )
 
   function addCar(car: Omit<Car, 'id' | 'isFavorite'>) {
     const newCar: Car = {
