@@ -16,22 +16,108 @@ const transmission = ref('Manuálna')
 const power = ref(0)
 const location = ref('')
 const description = ref('')
+const imageUrl = ref('')
+const imageError = ref('')
+
+function handleImageUpload(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+
+  imageError.value = ''
+
+  if (!file) return
+
+  if (!file.type.startsWith('image/')) {
+    imageError.value = 'Vyber súbor vo formáte obrázka.'
+    input.value = ''
+    return
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    imageError.value = 'Obrázok môže mať maximálne 5 MB.'
+    input.value = ''
+    return
+  }
+
+  const reader = new FileReader()
+
+  reader.onload = () => {
+    const image = new Image()
+
+    image.onload = () => {
+      const canvas = document.createElement('canvas')
+      const maxSize = 1200
+
+      let width = image.width
+      let height = image.height
+
+      if (width > height && width > maxSize) {
+        height = Math.round((height * maxSize) / width)
+        width = maxSize
+      } else if (height > maxSize) {
+        width = Math.round((width * maxSize) / height)
+        height = maxSize
+      }
+
+      canvas.width = width
+      canvas.height = height
+
+      const context = canvas.getContext('2d')
+
+      if (!context) {
+        imageError.value = 'Obrázok sa nepodarilo spracovať.'
+        return
+      }
+
+      context.drawImage(image, 0, 0, width, height)
+      imageUrl.value = canvas.toDataURL('image/jpeg', 0.75)
+    }
+
+    image.onerror = () => {
+      imageError.value = 'Obrázok sa nepodarilo načítať.'
+    }
+
+    image.src = reader.result as string
+  }
+
+  reader.onerror = () => {
+    imageError.value = 'Obrázok sa nepodarilo načítať.'
+  }
+
+  reader.readAsDataURL(file)
+}
+
+function removeImage() {
+  imageUrl.value = ''
+  imageError.value = ''
+
+  const input = document.getElementById('image') as HTMLInputElement
+
+  if (input) {
+    input.value = ''
+  }
+}
 
 function addCar() {
-  carStore.addCar({
-    brand: brand.value.trim(),
-    model: model.value.trim(),
-    year: year.value,
-    price: price.value,
-    mileage: mileage.value,
-    fuel: fuel.value,
-    transmission: transmission.value,
-    power: power.value,
-    location: location.value.trim(),
-    description: description.value.trim(),
-  })
+  try {
+    carStore.addCar({
+      brand: brand.value.trim(),
+      model: model.value.trim(),
+      year: year.value,
+      price: price.value,
+      mileage: mileage.value,
+      fuel: fuel.value,
+      transmission: transmission.value,
+      power: power.value,
+      location: location.value.trim(),
+      description: description.value.trim(),
+      imageUrl: imageUrl.value || undefined,
+    })
 
-  router.push('/cars')
+    router.push('/cars')
+  } catch {
+    imageError.value = 'Inzerát sa nepodarilo uložiť. Skús menší obrázok.'
+  }
 }
 </script>
 
@@ -150,6 +236,28 @@ function addCar() {
         </div>
       </section>
 
+      <section class="form-section image-section">
+        <h2>Fotografia automobilu</h2>
+
+        <div class="form-group">
+          <label for="image">Vyber fotografiu</label>
+          <input id="image" type="file" accept="image/*" @change="handleImageUpload" />
+          <p class="image-hint">Maximálna veľkosť súboru je 5 MB.</p>
+        </div>
+
+        <div v-if="imageUrl" class="image-preview">
+          <img :src="imageUrl" alt="Náhľad fotografie automobilu" />
+
+          <button type="button" class="remove-image-button" @click="removeImage">
+            Odstrániť fotografiu
+          </button>
+        </div>
+
+        <p v-if="imageError" class="image-error">
+          {{ imageError }}
+        </p>
+      </section>
+
       <button class="submit-button" type="submit">Pridať inzerát</button>
     </form>
   </main>
@@ -216,6 +324,44 @@ function addCar() {
 
 .form-group textarea {
   resize: vertical;
+}
+
+.image-hint {
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.image-preview {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.image-preview img {
+  width: 100%;
+  max-width: 500px;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.remove-image-button {
+  background: #111111;
+  color: #ffffff;
+}
+
+.remove-image-button:hover {
+  background: #333333;
+}
+
+.image-error {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 10px;
 }
 
 .submit-button {

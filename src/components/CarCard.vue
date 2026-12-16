@@ -20,6 +20,18 @@ function removeCar(id: number) {
 
 <template>
   <article class="car-card">
+    <img
+      v-if="car.imageUrl"
+      :src="car.imageUrl"
+      :alt="`${car.brand} ${car.model}`"
+      class="car-image"
+    />
+
+    <div v-else class="car-image-placeholder">
+      <span>🚗</span>
+      <p>Fotografia nie je dostupná</p>
+    </div>
+
     <div class="car-header">
       <h2>{{ car.brand }} {{ car.model }}</h2>
       <span class="car-year">{{ car.year }}</span>
@@ -64,6 +76,36 @@ function removeCar(id: number) {
 .car-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 22px rgba(17, 17, 17, 0.1);
+}
+
+.car-image {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.car-image-placeholder {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f3f4f6;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.car-image-placeholder span {
+  font-size: 42px;
+}
+
+.car-image-placeholder p {
+  color: #6b7280;
+  font-size: 14px;
 }
 
 .car-header {
@@ -153,6 +195,10 @@ function removeCar(id: number) {
 
   .car-price {
     font-size: 23px;
+  }
+
+  .car-image {
+    height: 210px;
   }
 }
 </style>
